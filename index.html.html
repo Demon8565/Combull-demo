@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>$COMBULL — For The Community, By The Community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0c0906;
+    --ink-2:#151009;
+    --card:#1c150d;
+    --gold:#dcaa4a;
+    --gold-bright:#f0c775;
+    --brass:#8a6a2f;
+    --red:#a3271f;
+    --red-bright:#c9382c;
+    --cream:#f3ead6;
+    --cream-dim:#c9bda2;
+    --line:rgba(220,170,74,0.22);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'Work Sans',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--red);color:var(--cream);}
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+
+  .display{
+    font-family:'Anton',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:0.92;
+  }
+  .mono{ font-family:'JetBrains Mono',monospace; }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:2px;
+    background:var(--red-bright);
+    display:inline-block;
+  }
+
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(12,9,6,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:68px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Anton',sans-serif;font-size:20px;letter-spacing:0.02em;text-transform:uppercase;}
+  .brand .dot{width:9px;height:9px;background:var(--red-bright);border-radius:50%;box-shadow:0 0 10px var(--red-bright);}
+  .navlinks{display:none;gap:28px;font-size:13px;letter-spacing:0.04em;text-transform:uppercase;font-weight:600;color:var(--cream-dim);}
+  .navlinks a:hover{color:var(--gold-bright);}
+  @media(min-width:760px){.navlinks{display:flex;}}
+  .buybtn{
+    background:var(--gold);
+    color:var(--ink);
+    font-weight:800;
+    font-size:13px;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    padding:10px 20px;
+    border-radius:3px;
+    box-shadow:0 2px 0 var(--brass);
+    transition:transform .15s ease;
+    white-space:nowrap;
+  }
+  .buybtn:hover{transform:translateY(-2px);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    align-items:flex-end;
+    background:#000;
+  }
+  .hero-img{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;
+    object-position:50% 20%;
+    opacity:0.55;
+  }
+  .hero-scrim{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, rgba(12,9,6,0.15) 0%, rgba(12,9,6,0.35) 45%, var(--ink) 92%),
+      linear-gradient(90deg, rgba(12,9,6,0.75) 0%, rgba(12,9,6,0.1) 55%);
+  }
+  .hero-inner{
+    position:relative;z-index:2;
+    width:100%;
+    padding-bottom:64px;
+  }
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:10px;
+    background:rgba(163,39,31,0.18);
+    border:1px solid rgba(163,39,31,0.5);
+    color:#ff8f7f;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;letter-spacing:0.14em;text-transform:uppercase;
+    padding:7px 14px;border-radius:999px;
+    margin-bottom:22px;
+  }
+  .hero-tag .pulse{width:7px;height:7px;border-radius:50%;background:#ff5b45;box-shadow:0 0 8px #ff5b45;}
+  .hero h1{
+    font-size:clamp(52px,10vw,128px);
+    color:var(--cream);
+    text-shadow:0 4px 30px rgba(0,0,0,0.6);
+  }
+  .hero h1 span{color:var(--gold-bright);}
+  .hero-eyebrow-line{
+    color:var(--gold-bright);
+    font-size:13px;
+    letter-spacing:0.14em;
+    margin-top:18px;
+    font-weight:700;
+  }
+  .hero-sub{
+    max-width:560px;
+    font-size:18px;
+    line-height:1.55;
+    color:var(--cream-dim);
+    margin-top:22px;
+  }
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;}
+  .btn-primary{
+    background:var(--gold);color:var(--ink);
+    font-weight:800;padding:16px 30px;border-radius:4px;
+    font-size:14px;letter-spacing:0.04em;text-transform:uppercase;
+    box-shadow:0 3px 0 var(--brass);
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{
+    border:1.5px solid rgba(243,234,214,0.35);
+    color:var(--cream);
+    font-weight:700;padding:15px 28px;border-radius:4px;
+    font-size:14px;letter-spacing:0.04em;text-transform:uppercase;
+  }
+  .btn-ghost:hover{border-color:var(--gold-bright);color:var(--gold-bright);}
+
+  .ca-strip{
+    margin-top:38px;
+    display:inline-flex;align-items:center;gap:12px;
+    background:rgba(28,21,13,0.85);
+    border:1px solid var(--line);
+    padding:12px 16px;border-radius:6px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    max-width:100%;
+  }
+  .ca-strip .ca-label{color:var(--gold);font-weight:700;letter-spacing:0.08em;flex-shrink:0;}
+  .ca-strip .ca-val{color:var(--cream-dim);overflow-x:auto;white-space:nowrap;}
+  .ca-strip button{
+    flex-shrink:0;
+    background:var(--red);color:var(--cream);
+    border:none;padding:6px 12px;border-radius:4px;
+    font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;
+    text-transform:uppercase;cursor:pointer;letter-spacing:0.05em;
+  }
+  .ca-strip button:hover{background:var(--red-bright);}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{
+    background:var(--red);
+    overflow:hidden;
+    border-top:1px solid rgba(0,0,0,0.3);
+    border-bottom:1px solid rgba(0,0,0,0.3);
+  }
+  .marquee-track{
+    display:flex;white-space:nowrap;
+    animation:scroll 26s linear infinite;
+    width:max-content;
+  }
+  .marquee span{
+    font-family:'Anton',sans-serif;
+    text-transform:uppercase;
+    font-size:16px;
+    letter-spacing:0.04em;
+    color:var(--ink);
+    padding:12px 28px;
+    display:inline-flex;align-items:center;gap:14px;
+  }
+  .marquee span::after{content:"◆";color:rgba(12,9,6,0.4);font-size:10px;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- TRADE WIDGET ---------- */
+  .trade{
+    padding:90px 0;
+    border-bottom:1px solid var(--line);
+    background:var(--ink-2);
+  }
+  .trade-head{max-width:560px;margin:0 auto 40px;text-align:center;}
+  .trade-head .eyebrow{justify-content:center;margin-bottom:16px;}
+  .trade-head h2{font-size:clamp(28px,4.5vw,44px);color:var(--cream);}
+  .trade-head p{color:var(--cream-dim);font-size:15.5px;margin-top:16px;}
+  .trade-widget-frame{
+    max-width:460px;
+    margin:0 auto;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:6px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.4);
+    min-height:420px;
+  }
+  #jupiter-terminal-widget{
+    min-height:410px;
+    border-radius:10px;
+    overflow:hidden;
+  }
+
+  /* ---------- MANIFESTO ---------- */
+  .manifesto{
+    padding:110px 0 90px;
+    border-bottom:1px solid var(--line);
+  }
+  .manifesto .wrap{display:grid;grid-template-columns:1fr;gap:52px;}
+  @media(min-width:860px){.manifesto .wrap{grid-template-columns:0.9fr 1.1fr;align-items:start;}}
+  .manifesto-quote{
+    font-family:'Anton',sans-serif;
+    text-transform:uppercase;
+    font-size:clamp(30px,4vw,46px);
+    line-height:1.08;
+    color:var(--cream);
+  }
+  .manifesto-quote .accent{color:var(--gold-bright);}
+  .manifesto-body p{
+    color:var(--cream-dim);
+    font-size:16.5px;
+    line-height:1.75;
+    margin-bottom:18px;
+  }
+  .manifesto-body strong{color:var(--cream);}
+
+  /* ---------- PILLARS ---------- */
+  .pillars{padding:90px 0;border-bottom:1px solid var(--line);}
+  .pillars-head{max-width:600px;margin-bottom:52px;}
+  .pillars-head h2{font-size:clamp(30px,4.5vw,48px);color:var(--cream);margin-top:14px;}
+  .pillar-grid{
+    display:grid;grid-template-columns:1fr;gap:2px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media(min-width:700px){.pillar-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(min-width:1000px){.pillar-grid{grid-template-columns:repeat(4,1fr);}}
+  .pillar{
+    background:var(--card);
+    padding:34px 26px;
+    position:relative;
+  }
+  .pillar .num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;color:var(--brass);letter-spacing:0.08em;
+  }
+  .pillar h3{
+    font-family:'Anton',sans-serif;
+    text-transform:uppercase;
+    font-size:20px;
+    color:var(--gold-bright);
+    margin:16px 0 10px;
+    letter-spacing:0.01em;
+  }
+  .pillar p{color:var(--cream-dim);font-size:14.5px;line-height:1.6;}
+
+  /* ---------- TARGET / MILESTONES ---------- */
+  .target-section{
+    padding:100px 0;
+    background:
+      radial-gradient(ellipse at 80% 20%, rgba(163,39,31,0.12), transparent 55%),
+      var(--ink-2);
+    border-bottom:1px solid var(--line);
+  }
+  .target-section .wrap{
+    display:grid;grid-template-columns:1fr;gap:60px;align-items:center;
+  }
+  @media(min-width:900px){.target-section .wrap{grid-template-columns:0.85fr 1.15fr;}}
+  .rings{
+    position:relative;
+    width:100%;
+    max-width:420px;
+    aspect-ratio:1/1;
+    margin:0 auto;
+  }
+  .ring{
+    position:absolute;border-radius:50%;
+    border:2px solid var(--line);
+    top:50%;left:50%;transform:translate(-50%,-50%);
+  }
+  .ring.r1{width:100%;height:100%;border-color:rgba(220,170,74,0.18);}
+  .ring.r2{width:76%;height:76%;border-color:rgba(220,170,74,0.28);}
+  .ring.r3{width:52%;height:52%;border-color:rgba(220,170,74,0.42);}
+  .ring.r4{width:28%;height:28%;background:var(--red);border-color:var(--red-bright);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 40px rgba(163,39,31,0.6);
+  }
+  .ring.r4 span{
+    font-family:'Anton',sans-serif;color:var(--cream);font-size:15px;letter-spacing:0.02em;text-align:center;
+  }
+  .milestone-tag{
+    position:absolute;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;font-weight:700;letter-spacing:0.05em;
+    background:var(--gold);color:var(--ink);
+    padding:5px 10px;border-radius:3px;
+    white-space:nowrap;
+  }
+  .m1{top:2%;left:50%;transform:translateX(-50%);}
+  .m2{top:26%;right:-4%;}
+  .m3{bottom:26%;right:-4%;}
+  .m4{bottom:2%;left:50%;transform:translateX(-50%);background:var(--red-bright);color:var(--cream);}
+  @media(max-width:520px){
+    .m2,.m3{right:-2%;font-size:10.5px;padding:4px 7px;}
+  }
+
+  .target-copy .eyebrow{margin-bottom:18px;}
+  .target-copy h2{font-size:clamp(28px,4vw,44px);color:var(--cream);margin-bottom:20px;}
+  .target-copy p{color:var(--cream-dim);font-size:16px;line-height:1.7;margin-bottom:28px;max-width:480px;}
+  .target-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);}
+  .target-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 0;border-bottom:1px solid var(--line);
+  }
+  .target-row .tval{font-family:'Anton',sans-serif;font-size:22px;color:var(--gold-bright);}
+  .target-row .tlabel{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cream-dim);letter-spacing:0.05em;text-transform:uppercase;}
+  .target-row.beyond .tval{color:var(--red-bright);}
+
+  /* ---------- GLOBAL BANNER ---------- */
+  .global{
+    position:relative;
+    padding:0;
+    min-height:420px;
+    display:flex;align-items:center;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .global-img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;
+    opacity:0.5;
+  }
+  .global-scrim{
+    position:absolute;inset:0;
+    background:linear-gradient(90deg, rgba(12,9,6,0.92) 15%, rgba(12,9,6,0.55) 60%, rgba(12,9,6,0.25) 100%);
+  }
+  .global-inner{position:relative;z-index:2;padding:80px 0;}
+  .global h2{font-size:clamp(30px,5vw,54px);color:var(--cream);max-width:600px;}
+  .global h2 span{color:var(--gold-bright);}
+  .global p{color:var(--cream-dim);max-width:480px;margin-top:18px;font-size:16px;line-height:1.7;}
+
+  /* ---------- COMMUNITY / CTA ---------- */
+  .cta{padding:110px 0;text-align:center;}
+  .cta h2{font-size:clamp(34px,6vw,64px);color:var(--cream);margin-bottom:18px;}
+  .cta h2 span{color:var(--gold-bright);}
+  .cta p{color:var(--cream-dim);font-size:17px;max-width:520px;margin:0 auto 40px;}
+  .cta-links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:44px;}
+  .social-btn{
+    display:flex;align-items:center;gap:10px;
+    border:1.5px solid var(--line);
+    padding:14px 24px;border-radius:6px;
+    font-weight:700;font-size:14px;letter-spacing:0.02em;
+    color:var(--cream);
+    transition:all .15s ease;
+  }
+  .social-btn:hover{border-color:var(--gold-bright);color:var(--gold-bright);transform:translateY(-2px);}
+  .social-btn.discord:hover{border-color:#8a6bff;color:#b6a4ff;}
+
+  .disclaimer{
+    max-width:560px;margin:0 auto;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;color:var(--brass);line-height:1.7;
+  }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:40px 0;
+  }
+  footer .wrap{display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center;}
+  @media(min-width:700px){footer .wrap{flex-direction:row;justify-content:space-between;text-align:left;}}
+  footer .fbrand{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:16px;color:var(--cream-dim);}
+  footer .fnote{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brass);}
+
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--gold);color:var(--ink);
+    padding:12px 22px;border-radius:6px;
+    font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;
+    opacity:0;pointer-events:none;
+    transition:all .25s ease;
+    z-index:100;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>$COMBULL</div>
+    <div class="navlinks">
+      <a href="#manifesto">Manifesto</a>
+      <a href="#pillars">Pillars</a>
+      <a href="#targets">Targets</a>
+      <a href="#join">Community</a>
+    </div>
+    <a class="buybtn" href="https://pump.fun/coin/Gjbd8bVRPrikFrP7LYGQkrp8gypkN8sDLeoL4AjEpump" target="_blank" rel="noopener">Buy $COMBULL</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <img class="hero-img" src="assets/hero-poster.jpg" alt="Community Bull mascot handing out cash to a crowd">
+  <div class="hero-scrim"></div>
+  <div class="hero-inner wrap">
+    <div class="hero-tag"><span class="pulse"></span> LIVE ON PUMPSWAP · SOLANA</div>
+    <h1 class="display">COMMUNITY<br><span>BULL</span></h1>
+    <p class="hero-eyebrow-line mono">$COMBULL — COMMUNITY IS EVERYTHING</p>
+    <p class="hero-sub">A place to build wealth and enjoy life knowing your assets rest safely in diamond hands. We are community owned — for you, by you.</p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="https://pump.fun/coin/Gjbd8bVRPrikFrP7LYGQkrp8gypkN8sDLeoL4AjEpump" target="_blank" rel="noopener">Buy $COMBULL →</a>
+      <a class="btn-ghost" href="https://t.me/thecommunitybull" target="_blank" rel="noopener">Join Telegram</a>
+    </div>
+    <div class="ca-strip">
+      <span class="ca-label">CA</span>
+      <span class="ca-val" id="caVal">Gjbd8bVRPrikFrP7LYGQkrp8gypkN8sDLeoL4AjEpump</span>
+      <button onclick="copyCA()">Copy</button>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>FOR THE COMMUNITY, BY THE COMMUNITY</span>
+    <span>TOGETHER WE BUILD, TOGETHER WE WIN</span>
+    <span>ONE GOAL. ONE COMMUNITY. LIMITLESS IMPACT.</span>
+    <span>FOR THE COMMUNITY, BY THE COMMUNITY</span>
+    <span>TOGETHER WE BUILD, TOGETHER WE WIN</span>
+    <span>ONE GOAL. ONE COMMUNITY. LIMITLESS IMPACT.</span>
+  </div>
+</div>
+
+<section class="trade" id="trade">
+  <div class="wrap">
+    <div class="trade-head">
+      <div class="eyebrow">Live Price · On-Chain</div>
+      <h2 class="display">Trade $COMBULL<br>right here.</h2>
+      <p>No redirect, no new tab — swap SOL for $COMBULL directly on the page, powered live by Jupiter.</p>
+    </div>
+    <div class="trade-widget-frame">
+      <div id="jupiter-terminal-widget"></div>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto" id="manifesto">
+  <div class="wrap">
+    <div class="manifesto-quote">
+      This isn't a chart.<br>
+      It's a <span class="accent">herd</span> moving<br>
+      in one direction.
+    </div>
+    <div class="manifesto-body">
+      <p><strong>Community Is Everything.</strong> $COMBULL is a full-blown, community-made bull run project — not a team calling the shots from the shadows.</p>
+      <p>Every major move gets put to a vote in Discord. What to build next, where to focus, how to grow — the herd decides it together, out loud, before it happens.</p>
+      <p>We believe in this community more than anything else. With the right people behind it, anything is possible.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pillars" id="pillars">
+  <div class="wrap">
+    <div class="pillars-head">
+      <div class="eyebrow">The Foundation</div>
+      <h2 class="display">What we run on.</h2>
+    </div>
+    <div class="pillar-grid">
+      <div class="pillar">
+        <div class="num">01</div>
+        <h3>Community Driven</h3>
+        <p>Every major call gets put to the herd. No closed-door decisions — this is run in the open, in the group, together.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">02</div>
+        <h3>Together We Grow</h3>
+        <p>Slow and steady beats a rug. We're building a holder base that sticks around past the first pump.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">03</div>
+        <h3>Profits Back To The People</h3>
+        <p>Value generated by the community flows back to the community — not into one wallet's pocket.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">04</div>
+        <h3>Stronger Together</h3>
+        <p>A herd protects its own. Diamond hands aren't a meme here — they're the whole strategy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="target-section" id="targets">
+  <div class="wrap">
+    <div class="rings">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+      <div class="ring r4"><span>WE'RE<br>HERE</span></div>
+      <div class="milestone-tag m1">500K &amp; BEYOND</div>
+      <div class="milestone-tag m2">250K</div>
+      <div class="milestone-tag m3">100K</div>
+      <div class="milestone-tag m4">50K</div>
+    </div>
+    <div class="target-copy">
+      <div class="eyebrow">The Bull Run</div>
+      <h2 class="display">Every ring is a target we charge through.</h2>
+      <p>No fake roadmap with fifty bullet points nobody reads. Just the marks we're aiming for, in order, out loud — so every holder knows exactly where the herd is charging next.</p>
+      <div class="target-list">
+        <div class="target-row"><span class="tlabel">First Charge</span><span class="tval">$50,000</span></div>
+        <div class="target-row"><span class="tlabel">Herd Growing</span><span class="tval">$100,000</span></div>
+        <div class="target-row"><span class="tlabel">Full Stampede</span><span class="tval">$250,000</span></div>
+        <div class="target-row beyond"><span class="tlabel">And Beyond</span><span class="tval">$500,000+</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="global">
+  <img class="global-img" src="assets/worldcup.jpg" alt="Community Bull mascot in a stadium crowd, global movement theme">
+  <div class="global-scrim"></div>
+  <div class="global-inner wrap">
+    <h2 class="display">The herd doesn't stop<br>at one <span>timezone</span>.</h2>
+    <p>$COMBULL is a community first, a chart second. Wherever the crowd is loud — wherever the herd shows up — the Bull is already there.</p>
+  </div>
+</section>
+
+<section class="cta" id="join">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;margin-bottom:18px;">Join The Herd</div>
+    <h2 class="display">Diamond hands<br>find each other <span>here</span>.</h2>
+    <p>No gatekeeping, no VIP tiers. Just holders talking to holders about where this charges next.</p>
+    <div class="cta-links">
+      <a class="social-btn" href="https://x.com/comcoin0fficial?s=11" target="_blank" rel="noopener">𝕏 Follow on X</a>
+      <a class="social-btn" href="https://t.me/thecommunitybull" target="_blank" rel="noopener">✈ Telegram</a>
+      <a class="social-btn discord" href="https://discord.gg/439BZuMqV" target="_blank" rel="noopener">◆ Discord</a>
+    </div>
+    <p class="disclaimer">$COMBULL is a community memecoin on Solana. Nothing on this page is financial advice — always verify the contract address before you trade, and never risk more than you can afford to lose.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">$COMBULL</div>
+    <div class="fnote mono">CA: Gjbd8bVRPrikFrP7LYGQkrp8gypkN8sDLeoL4AjEpump</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Contract address copied</div>
+
+<script src="https://terminal.jup.ag/main-v4.js" data-preload defer></script>
+<script>
+window.addEventListener('load', function () {
+  var tries = 0;
+  var initInterval = setInterval(function () {
+    tries++;
+    if (window.Jupiter) {
+      clearInterval(initInterval);
+      window.Jupiter.init({
+        displayMode: "integrated",
+        integratedTargetId: "jupiter-terminal-widget",
+        endpoint: "https://mainnet.helius-rpc.com/?api-key=3a6a44b7-2f45-4239-8609-46df810c6285",
+        formProps: {
+          initialInputMint: "So11111111111111111111111111111111111111112",
+          initialOutputMint: "Gjbd8bVRPrikFrP7LYGQkrp8gypkN8sDLeoL4AjEpump",
+          fixedOutputMint: true,
+        },
+      });
+    } else if (tries > 40) {
+      clearInterval(initInterval);
+    }
+  }, 250);
+});
+
+function copyCA(){
+  const ca = document.getElementById('caVal').textContent;
+  navigator.clipboard.writeText(ca).then(()=>{
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 1800);
+  });
+}
+</script>
+
+</body>
+</html>
